@@ -18,6 +18,7 @@ function App() {
   useEffect(() => {
     localStorage.setItem('machines', JSON.stringify(machines));
   }, [machines]);
+  const [solution, setSolution] = useState('');
   useEffect(() => {
     localStorage.setItem('breakdowns', JSON.stringify(breakdowns));
   }, [breakdowns]);
@@ -29,15 +30,47 @@ function App() {
   function deleteMachine(machineToDelete) {
     setMachines(machines.filter((machine) => machine !== machineToDelete));
   }
+  function toggleStatus(indexToToggle) {
+    const record = breakdowns[indexToToggle];
+    if (record.status === 'Pending' && !record.solution) {
+      const solutionText = prompt('Enter solution Before marking done');
+      if (!solutionText || solutionText.trim() === '') {
+        alert('Solution is required to mark done');
+        return;
+      }
+      setBreakdwons(
+        breakdowns.map((item, index) =>
+          index === indexToToggle
+            ? {
+                ...item,
+                status: 'Done',
+                solution: solutionText,
+              }
+            : item,
+        ),
+      );
+      return;
+    }
+    setBreakdwons(
+      breakdowns.map((item, index) =>
+        index === indexToToggle
+          ? { ...item, status: item.status === 'Done' ? 'Pending' : 'Done' }
+          : item,
+      ),
+    );
+  }
   function addBreakdown() {
     if (selectedMachine === '' || problem.trim() === '') return;
     const record = {
       machine: selectedMachine,
       problem: problem,
       date: new Date().toLocaleDateString(),
+      status: 'Pending',
+      solution: solution,
     };
     setBreakdwons([...breakdowns, record]);
     setProblem('');
+    setSolution('');
   }
   function deleteBreakdown(indexToDelete) {
     setBreakdwons(
@@ -47,7 +80,7 @@ function App() {
   return (
     <>
       <h1>Factory Maintenance Tracker</h1>
-      <p>Machine breakdown and Maintenance record yha rkhenge</p>
+      <p>Track Machines and their Breakdown Records</p>
       <p>
         Total Machines :{machines.length} || Total Breakdowns:{' '}
         {breakdowns.length}
@@ -55,7 +88,7 @@ function App() {
       <input
         value={newMachine}
         onChange={(e) => setNewMachine(e.target.value)}
-        placeholder="Enter your machine name"
+        placeholder="Enter machine name"
       />
       <button onClick={addMachine}>Add Machine</button>
       <ul>
@@ -72,7 +105,7 @@ function App() {
         value={selectedMachine}
         onChange={(e) => setSelectedMachine(e.target.value)}
       >
-        <option value="">Choose Machine</option>
+        <option value="">Select Machine</option>
         {machines.map((machine) => (
           <option key={machine} value={machine}>
             {machine}
@@ -82,13 +115,25 @@ function App() {
       <input
         value={problem}
         onChange={(e) => setProblem(e.target.value)}
-        placeholder="Problem Likho"
+        placeholder="Write Machine problem"
+      />
+      <input
+        value={solution}
+        onChange={(e) => setSolution(e.target.value)}
+        placeholder="Enter the solution of its problem"
       />
       <button onClick={addBreakdown}>Add Breakdown</button>
       <ul>
         {breakdowns.map((record, index) => (
           <li key={index}>
             {record.date} - {record.machine}: {record.problem}
+            <span style={{ color: record.status === 'Done' ? 'green' : 'red' }}>
+              {record.status}
+            </span>
+            {record.solution && <span>Solution: {record.solution}</span>}
+            <button onClick={() => toggleStatus(index)}>
+              {record.status === 'Done' ? 'Mark Pending' : 'Mark Done'}
+            </button>
             <button onClick={() => deleteBreakdown(index)}>Delete</button>
           </li>
         ))}
