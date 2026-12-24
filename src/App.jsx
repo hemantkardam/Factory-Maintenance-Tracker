@@ -8,6 +8,9 @@ function App() {
       ? JSON.parse(saved)
       : ['CNC', 'VMC', 'HYDRAULIC PRESS', 'WELDING MACHINE'];
   });
+  const [searchMachine, setSearchMachine] = useState('');
+  const [searchBreakdown, setSearchBreakdown] = useState('');
+
   const [newMachine, setNewMachine] = useState('');
   const [breakdowns, setBreakdwons] = useState(() => {
     const saved = localStorage.getItem('breakdowns');
@@ -77,6 +80,7 @@ function App() {
       breakdowns.filter((record, index) => index !== indexToDelete),
     );
   }
+
   return (
     <>
       <h1>Factory Maintenance Tracker</h1>
@@ -92,12 +96,16 @@ function App() {
       />
       <button onClick={addMachine}>Add Machine</button>
       <ul>
-        {machines.map((machine) => (
-          <li key={machine}>
-            {machine}
-            <button onClick={() => deleteMachine(machine)}>Delete</button>
-          </li>
-        ))}
+        {machines
+          .filter((machine) =>
+            machine.toLowerCase().includes(searchMachine.toLowerCase()),
+          )
+          .map((machine) => (
+            <li key={machine}>
+              {machine}
+              <button onClick={() => deleteMachine(machine)}>Delete</button>
+            </li>
+          ))}
       </ul>
 
       <h2>Breakdown Record</h2>
@@ -123,20 +131,43 @@ function App() {
         placeholder="Enter the solution of its problem"
       />
       <button onClick={addBreakdown}>Add Breakdown</button>
+      <input
+        value={searchMachine}
+        onChange={(e) => setSearchMachine(e.target.value)}
+        placeholder="Search Machine "
+      />
+
+      <input
+        value={searchBreakdown}
+        onChange={(e) => setSearchBreakdown(e.target.value)}
+        placeholder="Enter breakdown details like Machine name or Problem"
+      />
       <ul>
-        {breakdowns.map((record, index) => (
-          <li key={index}>
-            {record.date} - {record.machine}: {record.problem}
-            <span style={{ color: record.status === 'Done' ? 'green' : 'red' }}>
-              {record.status}
-            </span>
-            {record.solution && <span>Solution: {record.solution}</span>}
-            <button onClick={() => toggleStatus(index)}>
-              {record.status === 'Done' ? 'Mark Pending' : 'Mark Done'}
-            </button>
-            <button onClick={() => deleteBreakdown(index)}>Delete</button>
-          </li>
-        ))}
+        {breakdowns
+          .filter(
+            (record) =>
+              record.machine
+                .toLowerCase()
+                .includes(searchBreakdown.toLowerCase()) ||
+              record.problem
+                .toLowerCase()
+                .includes(searchBreakdown.toLowerCase()),
+          )
+          .map((record, index) => (
+            <li key={index}>
+              {record.date} - {record.machine}: {record.problem}
+              <span
+                style={{ color: record.status === 'Done' ? 'green' : 'red' }}
+              >
+                {record.status}
+              </span>
+              {record.solution && <span>Solution: {record.solution}</span>}
+              <button onClick={() => toggleStatus(index)}>
+                {record.status === 'Done' ? 'Mark Pending' : 'Mark Done'}
+              </button>
+              <button onClick={() => deleteBreakdown(index)}>Delete</button>
+            </li>
+          ))}
       </ul>
     </>
   );
