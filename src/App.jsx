@@ -86,7 +86,7 @@ function App() {
   return (
     <>
       <header className="bg-blue-900 text-white px-6 py-4 flex flex-wrap gap-2 justify-between items-center">
-        <h1 className="text-3xl font-bold text-blue-800">
+        <h1 className="text-3xl font-bold text-white">
           Factory Maintenance Tracker
         </h1>
         <p className="text-sm">
