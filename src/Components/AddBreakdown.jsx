@@ -1,0 +1,49 @@
+function AddBreakdown({
+  machines,
+  selectedMachine,
+  setSelectedMachine,
+  problem,
+  setProblem,
+  solution,
+  setSolution,
+  addBreakdown,
+}) {
+  return (
+    <div className="p-6">
+      <div className="bg-white border rounded-xl p-6 max-w-lg flex flex-col gap-3">
+        <h2 className="font-bold text-lg">Add Breakdowns</h2>
+        <select
+          className="border rounded-lg px-3 py-2"
+          value={selectedMachine}
+          onChange={(e) => setSelectedMachine(e.target.value)}
+        >
+          <option value="">Select Machine</option>
+          {machines.map((machine) => (
+            <option key={machine.name} value={machine.name}>
+              {machine.name}
+            </option>
+          ))}
+        </select>
+        <input
+          className="border rounded-lg px-3 py-2"
+          value={problem}
+          onChange={(e) => setProblem(e.target.value)}
+          placeholder="Write Machine problem"
+        />
+        <input
+          className="border rounded-lg px-3 py-2"
+          value={solution}
+          onChange={(e) => setSolution(e.target.value)}
+          placeholder="Enter the solution of its problem"
+        />
+        <button
+          onClick={addBreakdown}
+          className="bg-blue-600 text-white px-4 py-2 rounded-lg cursor-pointer"
+        >
+          Add Breakdown
+        </button>
+      </div>
+    </div>
+  );
+}
+export default AddBreakdown;
