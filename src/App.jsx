@@ -7,6 +7,10 @@ import AddBreakdown from './Components/AddBreakdown';
 import Home from './Components/Home';
 import MachineDetail from './Components/MachineDetail';
 function App() {
+  const [plant, setPlant] = useState('');
+  const [startTime, setStartTime] = useState('');
+  const [breakdownDate, setBreakdownDate] = useState('');
+  const [endTime, setEndTime] = useState('');
   const [page, setPage] = useState('machines');
   const [selectedMachinePage, setSelectedMachinePage] = useState('');
   const [showForm, setShowForm] = useState(false);
@@ -91,18 +95,36 @@ function App() {
     );
   }
   function addBreakdown() {
-    if (breakdownMachine === '' || problem.trim() === '') return;
+    if (
+      breakdownMachine === '' ||
+      problem.trim() === '' ||
+      plant === '' ||
+      startTime === '' ||
+      breakdownDate === ''
+    )
+      return;
     const record = {
+      plant: plant,
       machine: breakdownMachine,
       problem: problem,
-      date: new Date().toLocaleDateString(),
-      status: 'Pending',
+      date: breakdownDate,
+      startTime: startTime,
+      endtime: endTime,
+      status: endTime ? 'Done' : 'Pending',
       solution: solution,
     };
+    if ((endTime === '') !== (solution.trim() === '')) {
+      alert('End time and solution must be filled together');
+      return;
+    }
     setBreakdowns([...breakdowns, record]);
     setProblem('');
     setSolution('');
     setBreakdownMachine('');
+    setPlant('');
+    setStartTime('');
+    setBreakdownDate('');
+    setEndTime('');
   }
   function deleteBreakdown(indexToDelete) {
     setBreakdowns(
@@ -202,6 +224,14 @@ function App() {
           solution={solution}
           setSolution={setSolution}
           addBreakdown={addBreakdown}
+          plant={plant}
+          setPlant={setPlant}
+          startTime={startTime}
+          setStartTime={setStartTime}
+          breakdownDate={breakdownDate}
+          setBreakdownDate={setBreakdownDate}
+          endTime={endTime}
+          setEndTime={setEndTime}
         />
       )}
 

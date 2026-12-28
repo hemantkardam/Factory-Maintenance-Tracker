@@ -7,11 +7,30 @@ function AddBreakdown({
   solution,
   setSolution,
   addBreakdown,
+  plant,
+  setPlant,
+  startTime,
+  setStartTime,
+  breakdownDate,
+  setBreakdownDate,
+  endTime,
+  setEndTime,
 }) {
   return (
     <div className="p-6">
       <div className="bg-white border rounded-xl p-6 max-w-lg flex flex-col gap-3">
         <h2 className="font-bold text-lg">Add Breakdowns</h2>
+        <select
+          className="border rounded-lg px-3 py-2"
+          value={plant}
+          onChange={(e) => setPlant(e.target.value)}
+        >
+          <option value="">Select Plant</option>
+          <option value="AgriPart">AgriPart</option>
+          <option value="Implement">Implement</option>
+          <option value="PaintShop">Paint Shop</option>
+          <option value="Utility">Utility</option>
+        </select>
         <select
           className="border rounded-lg px-3 py-2"
           value={selectedMachine}
@@ -25,6 +44,19 @@ function AddBreakdown({
           ))}
         </select>
         <input
+          type="date"
+          className="border rounded-lg px-3 py-2"
+          value={breakdownDate}
+          onChange={(e) => setBreakdownDate(e.target.value)}
+        />
+        <input
+          type="time"
+          className="border rounded-lg px-3 py-2"
+          value={startTime}
+          onChange={(e) => setStartTime(e.target.value)}
+        />
+
+        <input
           className="border rounded-lg px-3 py-2"
           value={problem}
           onChange={(e) => setProblem(e.target.value)}
@@ -35,6 +67,12 @@ function AddBreakdown({
           value={solution}
           onChange={(e) => setSolution(e.target.value)}
           placeholder="Enter the solution of its problem"
+        />
+        <input
+          type="time"
+          className="border rounded-lg px-3 py-2"
+          value={endTime}
+          onChange={(e) => setEndTime(e.target.value)}
         />
         <button
           onClick={addBreakdown}
