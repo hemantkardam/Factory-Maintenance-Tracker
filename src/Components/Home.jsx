@@ -52,7 +52,10 @@ function Home({
                 {breakdowns.filter((r) => r.machine === machine.name).length}
               </p>
               <button
-                onClick={() => deleteMachine(machine.name)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  deleteMachine(machine.name);
+                }}
                 className="text-red-600 text-sm mt-3"
               >
                 Delete

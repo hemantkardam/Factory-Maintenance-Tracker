@@ -36,6 +36,7 @@ function App() {
     return saved ? JSON.parse(saved) : [];
   });
   const [selectedMachine, setSelectedMachine] = useState(null);
+  const [breakdownMachine, setBreakdownMachine] = useState('');
   const [problem, setProblem] = useState('');
   useEffect(() => {
     localStorage.setItem('machines', JSON.stringify(machines));
@@ -90,9 +91,9 @@ function App() {
     );
   }
   function addBreakdown() {
-    if (selectedMachine === '' || problem.trim() === '') return;
+    if (breakdownMachine === '' || problem.trim() === '') return;
     const record = {
-      machine: selectedMachine,
+      machine: breakdownMachine,
       problem: problem,
       date: new Date().toLocaleDateString(),
       status: 'Pending',
@@ -101,6 +102,7 @@ function App() {
     setBreakdowns([...breakdowns, record]);
     setProblem('');
     setSolution('');
+    setBreakdownMachine('');
   }
   function deleteBreakdown(indexToDelete) {
     setBreakdowns(
@@ -193,8 +195,8 @@ function App() {
       {page === 'add' && (
         <AddBreakdown
           machines={machines}
-          selectedMachine={selectedMachine}
-          setSelectedMachine={setSelectedMachine}
+          selectedMachine={breakdownMachine}
+          setSelectedMachine={setBreakdownMachine}
           problem={problem}
           setProblem={setProblem}
           solution={solution}
