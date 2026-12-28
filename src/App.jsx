@@ -101,12 +101,13 @@ function App() {
       plant === '' ||
       startTime === '' ||
       breakdownDate === ''
-    )
-      if ((endTime === '') !== (solution.trim() === '')) {
-        alert('End time and solution must be filled together');
-        return;
-      }
-    return;
+    ) {
+      return;
+    }
+    if ((endTime === '') !== (solution.trim() === '')) {
+      alert('End time and solution must be filled together');
+      return;
+    }
     const record = {
       plant: plant,
       machine: breakdownMachine,
