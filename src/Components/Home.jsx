@@ -11,6 +11,7 @@ function Home({
   formError,
   setFormError,
   addMachine,
+  setSelectedMachine,
 }) {
   return (
     <div className="p-6">
@@ -29,7 +30,8 @@ function Home({
           .map((machine) => (
             <div
               key={machine.name}
-              className="bg-white border rounded-xl p-5 shadow-sm"
+              className="bg-white border rounded-xl p-5 shadow-sm cursor-pointer"
+              onClick={() => setSelectedMachine(machine)}
             >
               <h3 className="font-bold text-lg">{machine.name}</h3>
               {machine.location && (

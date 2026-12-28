@@ -5,6 +5,7 @@ import Dashboard from './Components/Dashboard';
 import Breakdowns from './Components/Breakdowns';
 import AddBreakdown from './Components/AddBreakdown';
 import Home from './Components/Home';
+import MachineDetail from './Components/MachineDetail';
 function App() {
   const [page, setPage] = useState('machines');
   const [selectedMachinePage, setSelectedMachinePage] = useState('');
@@ -34,7 +35,7 @@ function App() {
     const saved = localStorage.getItem('breakdowns');
     return saved ? JSON.parse(saved) : [];
   });
-  const [selectedMachine, setSelectedMachine] = useState('');
+  const [selectedMachine, setSelectedMachine] = useState(null);
   const [problem, setProblem] = useState('');
   useEffect(() => {
     localStorage.setItem('machines', JSON.stringify(machines));
@@ -163,7 +164,7 @@ function App() {
           Dashboard
         </button>
       </nav>
-      {page === 'machines' && (
+      {page === 'machines' && !selectedMachine && (
         <Home
           machines={machines}
           breakdowns={breakdowns}
@@ -177,6 +178,15 @@ function App() {
           formError={formError}
           setFormError={setFormError}
           addMachine={addMachine}
+          setSelectedMachine={setSelectedMachine}
+        />
+      )}
+
+      {page === 'machines' && selectedMachine && (
+        <MachineDetail
+          machine={selectedMachine}
+          breakdowns={breakdowns}
+          setSelectedMachine={setSelectedMachine}
         />
       )}
 
