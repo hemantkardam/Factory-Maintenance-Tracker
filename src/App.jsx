@@ -102,21 +102,22 @@ function App() {
       startTime === '' ||
       breakdownDate === ''
     )
-      return;
+      if ((endTime === '') !== (solution.trim() === '')) {
+        alert('End time and solution must be filled together');
+        return;
+      }
+    return;
     const record = {
       plant: plant,
       machine: breakdownMachine,
       problem: problem,
       date: breakdownDate,
       startTime: startTime,
-      endtime: endTime,
+      endTime: endTime,
       status: endTime ? 'Done' : 'Pending',
       solution: solution,
     };
-    if ((endTime === '') !== (solution.trim() === '')) {
-      alert('End time and solution must be filled together');
-      return;
-    }
+
     setBreakdowns([...breakdowns, record]);
     setProblem('');
     setSolution('');
