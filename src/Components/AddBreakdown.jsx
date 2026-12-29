@@ -15,6 +15,8 @@ function AddBreakdown({
   setBreakdownDate,
   endTime,
   setEndTime,
+  problemType,
+  setProblemType,
 }) {
   return (
     <div className="p-6">
@@ -37,11 +39,13 @@ function AddBreakdown({
           onChange={(e) => setSelectedMachine(e.target.value)}
         >
           <option value="">Select Machine</option>
-          {machines.map((machine) => (
-            <option key={machine.name} value={machine.name}>
-              {machine.name}
-            </option>
-          ))}
+          {machines
+            .filter((machine) => machine.location === plant)
+            .map((machine) => (
+              <option key={machine.name} value={machine.name}>
+                {machine.name}
+              </option>
+            ))}
         </select>
         <input
           type="date"
@@ -62,6 +66,17 @@ function AddBreakdown({
           onChange={(e) => setProblem(e.target.value)}
           placeholder="Write Machine problem"
         />
+        <select
+          className="border rounded-lg px-3 py-2 "
+          value={problemType}
+          onChange={(e) => setProblemType(e.target.value)}
+        >
+          <option value="">Select Problem Type</option>
+          <option value="Electrical">Electrical</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Service">Service</option>
+          <option value="Other">Other</option>
+        </select>
         <input
           className="border rounded-lg px-3 py-2"
           value={solution}

@@ -99,18 +99,22 @@ function Home({
             )}
 
             <label className="block text-sm font-medium mt-3 mb-1">
-              Location{' '}
+              Plant
               <span className="text-gray-400 font-normal">(optional)</span>
             </label>
-            <input
+            <select
               className="border rounded-lg px-3 py-2 w-full"
               value={machineForm.location}
               onChange={(e) =>
                 setMachineForm({ ...machineForm, location: e.target.value })
               }
-              placeholder="e.g. Bay 2, near gate"
-            />
-
+            >
+              <option value="">Select Plant</option>
+              <option value="AgriPart">AgriPart</option>
+              <option value="Implement">Implement</option>
+              <option value="PaintShop">Paint Shop</option>
+              <option value="Utility">Utility</option>
+            </select>
             <label className="block text-sm font-medium mt-3 mb-1">
               Machine Type{' '}
               <span className="text-gray-400 font-normal">(optional)</span>

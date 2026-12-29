@@ -11,6 +11,7 @@ function App() {
   const [startTime, setStartTime] = useState('');
   const [breakdownDate, setBreakdownDate] = useState('');
   const [endTime, setEndTime] = useState('');
+  const [problemType, setProblemType] = useState('');
   const [page, setPage] = useState('machines');
   const [selectedMachinePage, setSelectedMachinePage] = useState('');
   const [showForm, setShowForm] = useState(false);
@@ -104,8 +105,14 @@ function App() {
     ) {
       return;
     }
-    if ((endTime === '') !== (solution.trim() === '')) {
-      alert('End time and solution must be filled together');
+    const closing =
+      endTime !== '' || solution.trim() !== '' || problemType !== '';
+
+    if (
+      closing &&
+      (endTime === '' || solution.trim() === '' || problemType === '')
+    ) {
+      alert('End time, Problem type and solution must be filled together');
       return;
     }
     const record = {
@@ -117,6 +124,7 @@ function App() {
       endTime: endTime,
       status: endTime ? 'Done' : 'Pending',
       solution: solution,
+      problemType: problemType,
     };
 
     setBreakdowns([...breakdowns, record]);
@@ -127,6 +135,7 @@ function App() {
     setStartTime('');
     setBreakdownDate('');
     setEndTime('');
+    setProblemType('');
   }
   function deleteBreakdown(indexToDelete) {
     setBreakdowns(
@@ -234,6 +243,8 @@ function App() {
           setBreakdownDate={setBreakdownDate}
           endTime={endTime}
           setEndTime={setEndTime}
+          problemType={problemType}
+          setProblemType={setProblemType}
         />
       )}
 
