@@ -71,21 +71,21 @@ function App() {
     setMachines(machines.filter((machine) => machine.name !== machineToDelete));
   }
 
-  function openCloseForm(index) {
-    const record = breakdowns[index];
+  function openCloseForm(id) {
+    const record = breakdowns.find((item) => item.id === id);
     if (record.status === 'Done') return;
     setCloseForm({
       endTime: record.endTime || '',
       solution: record.solution || '',
       problemType: record.problemType || '',
     });
-    setClosingIndex(index);
+    setClosingIndex(id);
   }
   function submitCloseForm(e) {
     e.preventDefault();
     setBreakdowns(
-      breakdowns.map((item, index) =>
-        index === closingIndex
+      breakdowns.map((item) =>
+        item.id === closingIndex
           ? { ...item, ...closeForm, status: 'Done' }
           : item,
       ),
@@ -95,6 +95,7 @@ function App() {
   function addBreakdown(e) {
     e.preventDefault();
     const record = {
+      id: Date.now(),
       plant: plant,
       machine: breakdownMachine,
       problem: problem,
@@ -116,10 +117,8 @@ function App() {
     setEndTime('');
     setProblemType('');
   }
-  function deleteBreakdown(indexToDelete) {
-    setBreakdowns(
-      breakdowns.filter((record, index) => index !== indexToDelete),
-    );
+  function deleteBreakdown(idToDelete) {
+    setBreakdowns(breakdowns.filter((record) => record.id !== idToDelete));
   }
 
   return (

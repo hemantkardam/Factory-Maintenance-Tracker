@@ -56,14 +56,14 @@ function Breakdowns({
                 {record.status === 'Pending' && (
                   <button
                     className="bg-gray-100 px-3 py-1 rounded-lg text-sm"
-                    onClick={() => openCloseForm(index)}
+                    onClick={() => openCloseForm(record.id)}
                   >
                     Close Breakdowns
                   </button>
                 )}
                 <button
                   className="text-red-600 text-sm"
-                  onClick={() => deleteBreakdown(index)}
+                  onClick={() => deleteBreakdown(record.id)}
                 >
                   Delete
                 </button>
