@@ -1,4 +1,3 @@
-import './App.css';
 import { useState } from 'react';
 import { useEffect } from 'react';
 import Dashboard from './Components/Dashboard';
@@ -13,7 +12,6 @@ function App() {
   const [endTime, setEndTime] = useState('');
   const [problemType, setProblemType] = useState('');
   const [page, setPage] = useState('machines');
-  const [selectedMachinePage, setSelectedMachinePage] = useState('');
   const [closingIndex, setClosingIndex] = useState(null);
   const [closeForm, setCloseForm] = useState({
     endTime: '',
@@ -94,26 +92,8 @@ function App() {
     );
     setClosingIndex(null);
   }
-  function addBreakdown() {
-    if (
-      breakdownMachine === '' ||
-      problem.trim() === '' ||
-      plant === '' ||
-      startTime === '' ||
-      breakdownDate === ''
-    ) {
-      return;
-    }
-    const closing =
-      endTime !== '' || solution.trim() !== '' || problemType !== '';
-
-    if (
-      closing &&
-      (endTime === '' || solution.trim() === '' || problemType === '')
-    ) {
-      alert('End time, Problem type and solution must be filled together');
-      return;
-    }
+  function addBreakdown(e) {
+    e.preventDefault();
     const record = {
       plant: plant,
       machine: breakdownMachine,

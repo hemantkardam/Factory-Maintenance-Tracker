@@ -18,11 +18,17 @@ function AddBreakdown({
   problemType,
   setProblemType,
 }) {
+  const closing =
+    endTime !== '' || problemType !== '' || solution.trim() !== '';
   return (
     <div className="p-6">
-      <div className="bg-white border rounded-xl p-6 max-w-lg flex flex-col gap-3">
+      <form
+        onSubmit={addBreakdown}
+        className="bg-white border rounded-xl p-6 max-w-lg flex flex-col gap-3"
+      >
         <h2 className="font-bold text-lg">Add Breakdowns</h2>
         <select
+          required
           className="border rounded-lg px-3 py-2"
           value={plant}
           onChange={(e) => setPlant(e.target.value)}
@@ -34,6 +40,7 @@ function AddBreakdown({
           <option value="Utility">Utility</option>
         </select>
         <select
+          required
           className="border rounded-lg px-3 py-2"
           value={selectedMachine}
           onChange={(e) => setSelectedMachine(e.target.value)}
@@ -48,12 +55,14 @@ function AddBreakdown({
             ))}
         </select>
         <input
+          required
           type="date"
           className="border rounded-lg px-3 py-2"
           value={breakdownDate}
           onChange={(e) => setBreakdownDate(e.target.value)}
         />
         <input
+          required
           type="time"
           className="border rounded-lg px-3 py-2"
           value={startTime}
@@ -61,12 +70,14 @@ function AddBreakdown({
         />
 
         <input
+          required
           className="border rounded-lg px-3 py-2"
           value={problem}
           onChange={(e) => setProblem(e.target.value)}
           placeholder="Write Machine problem"
         />
         <select
+          required={closing}
           className="border rounded-lg px-3 py-2 "
           value={problemType}
           onChange={(e) => setProblemType(e.target.value)}
@@ -78,24 +89,26 @@ function AddBreakdown({
           <option value="Other">Other</option>
         </select>
         <input
+          required={closing}
           className="border rounded-lg px-3 py-2"
           value={solution}
           onChange={(e) => setSolution(e.target.value)}
           placeholder="Enter the solution of its problem"
         />
         <input
+          required={closing}
           type="time"
           className="border rounded-lg px-3 py-2"
           value={endTime}
           onChange={(e) => setEndTime(e.target.value)}
         />
         <button
-          onClick={addBreakdown}
+          type="submit"
           className="bg-blue-600 text-white px-4 py-2 rounded-lg cursor-pointer"
         >
           Add Breakdown
         </button>
-      </div>
+      </form>
     </div>
   );
 }
