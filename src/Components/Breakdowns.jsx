@@ -2,7 +2,7 @@ function Breakdowns({
   breakdowns,
   searchBreakdown,
   setSearchBreakdown,
-  toggleStatus,
+  openCloseForm,
   deleteBreakdown,
 }) {
   return (
@@ -53,12 +53,14 @@ function Breakdowns({
                 </p>
               )}
               <div className="flex gap-3 mt-3">
-                <button
-                  className="bg-gray-100 px-3 py-1 rounded-lg text-sm"
-                  onClick={() => toggleStatus(index)}
-                >
-                  {record.status === 'Done' ? 'Mark Pending' : 'Mark Done'}
-                </button>
+                {record.status === 'Pending' && (
+                  <button
+                    className="bg-gray-100 px-3 py-1 rounded-lg text-sm"
+                    onClick={() => openCloseForm(index)}
+                  >
+                    Close Breakdowns
+                  </button>
+                )}
                 <button
                   className="text-red-600 text-sm"
                   onClick={() => deleteBreakdown(index)}

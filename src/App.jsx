@@ -14,6 +14,12 @@ function App() {
   const [problemType, setProblemType] = useState('');
   const [page, setPage] = useState('machines');
   const [selectedMachinePage, setSelectedMachinePage] = useState('');
+  const [closingIndex, setClosingIndex] = useState(null);
+  const [closeForm, setCloseForm] = useState({
+    endTime: '',
+    solution: '',
+    problemType: '',
+  });
   const [showForm, setShowForm] = useState(false);
   const [machineForm, setMachineForm] = useState({
     name: '',
@@ -66,34 +72,27 @@ function App() {
   function deleteMachine(machineToDelete) {
     setMachines(machines.filter((machine) => machine.name !== machineToDelete));
   }
-  function toggleStatus(indexToToggle) {
-    const record = breakdowns[indexToToggle];
-    if (record.status === 'Pending' && !record.solution) {
-      const solutionText = prompt('Enter solution Before marking done');
-      if (!solutionText || solutionText.trim() === '') {
-        alert('Solution is required to mark done');
-        return;
-      }
-      setBreakdowns(
-        breakdowns.map((item, index) =>
-          index === indexToToggle
-            ? {
-                ...item,
-                status: 'Done',
-                solution: solutionText,
-              }
-            : item,
-        ),
-      );
-      return;
-    }
+
+  function openCloseForm(index) {
+    const record = breakdowns[index];
+    if (record.status === 'Done') return;
+    setCloseForm({
+      endTime: record.endTime || '',
+      solution: record.solution || '',
+      problemType: record.problemType || '',
+    });
+    setClosingIndex(index);
+  }
+  function submitCloseForm(e) {
+    e.preventDefault();
     setBreakdowns(
       breakdowns.map((item, index) =>
-        index === indexToToggle
-          ? { ...item, status: item.status === 'Done' ? 'Pending' : 'Done' }
+        index === closingIndex
+          ? { ...item, ...closeForm, status: 'Done' }
           : item,
       ),
     );
+    setClosingIndex(null);
   }
   function addBreakdown() {
     if (
@@ -253,13 +252,74 @@ function App() {
           breakdowns={breakdowns}
           searchBreakdown={searchBreakdown}
           setSearchBreakdown={setSearchBreakdown}
-          toggleStatus={toggleStatus}
+          openCloseForm={openCloseForm}
           deleteBreakdown={deleteBreakdown}
         />
       )}
 
       {page === 'dashboard' && (
         <Dashboard machines={machines} breakdowns={breakdowns} />
+      )}
+
+      {closingIndex !== null && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+          <form
+            onSubmit={submitCloseForm}
+            className="bg-white rounded-xl p-6 w-full max-w-md"
+          >
+            <h2 className="text-xl font-bold mb-4">Close Breakdown</h2>
+            <label className="block text-sm font-bold mb-1">End Time</label>
+            <input
+              type="time"
+              required
+              className="border rounded-lg px-3 py-2 w-full mb-3"
+              value={closeForm.endTime}
+              onChange={(e) =>
+                setCloseForm({ ...closeForm, endTime: e.target.value })
+              }
+            />
+            <label className="block text-sm font-bold mb-1">Solution</label>
+            <input
+              type="text"
+              required
+              className="border rounded-lg px-3 py-2 w-full mb-3"
+              value={closeForm.solution}
+              onChange={(e) =>
+                setCloseForm({ ...closeForm, solution: e.target.value })
+              }
+            />
+            <label className="block text-sm font-bold mb-1">Problem Type</label>
+            <select
+              required
+              className="border rounded-lg px-3 py-2 w-full mb-4"
+              value={closeForm.problemType}
+              onChange={(e) =>
+                setCloseForm({ ...closeForm, problemType: e.target.value })
+              }
+            >
+              <option value="">Select problem type</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Service">Service</option>
+              <option value="Other">Other</option>
+            </select>
+            <div className="flex gap-3">
+              <button
+                type="submit"
+                className="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold"
+              >
+                Mark Done
+              </button>
+              <button
+                type="button"
+                onClick={() => setClosingIndex(null)}
+                className="bg-gray-100 px-4 py-2 rounded-lg"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
       )}
     </>
   );
